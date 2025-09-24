@@ -1,0 +1,193 @@
+/* General Styling for Collection Page */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --background-color: #f4f4f4;
+    --text-color: #333;
+    --white-color: #fff;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Navbar (Copied from your existing style.css for consistency) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--white-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky; /* Changed to sticky for collection page */
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.current-page {
+    color: var(--secondary-color);
+}
+
+
+/* Collection Hero Section */
+.collection-hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Fwww.shutterstock.com%2Fimage-photo%2Fmens-clothing-set-boots-watch-260nw-1427016581.jpg&sp=1758720957T3d0a2c10902f14534a0c5d4b2e8d147ceb343977aac2fca99e046f77bd451fd9') no-repeat center center/cover;
+    color: var(--white-color);
+    padding: 100px 20px;
+}
+
+.collection-hero h1 {
+    font-size: 3rem;
+    color: var(--white-color);
+}
+
+.collection-hero p {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+.product-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 40px auto; 
+    padding: 20px;
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.product-card img {
+    width: 100%;
+    height: 350px; /* Fixed height for consistent look */
+    object-fit: cover; /* Ensures images cover the area without distortion */
+    display: block;
+}
+
+.product-card h3 {
+    font-size: 1.3rem;
+    margin: 1rem 0.5rem 0.5rem;
+    color: var(--primary-color);
+}
+
+.product-card .price {
+    font-size: 1.15rem;
+    font-weight: 700;
+   
+    margin-bottom: 1rem;
+}
+
+.details-button {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 0 1rem 1rem; /* Adjust margin to center button and give space */
+    width: calc(100% - 2rem); /* Make button span almost full width */
+}
+
+.details-button:hover {
+    background-color: #2980b9;
+}
+
+/* Footer (Copied from your existing style.css for consistency) */
+footer {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 40px;
+}
+
+/* Responsive Design for Gallery */
+@media(max-width: 768px) {
+    .collection-hero h1 {
+        font-size: 2.5rem;
+    }
+    .product-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    .product-card img {
+        height: 300px;
+    }
+}
+
+@media(max-width: 480px) {
+    .collection-hero h1 {
+        font-size: 2rem;
+    }
+    .product-gallery {
+        grid-template-columns: 1fr; /* Single column on very small screens */
+    }
+    .navbar .nav-menu { /* Ensure the navbar styling for mobile is consistent */
+        display: none; /* Hide by default, will be toggled by JS if you add it */
+    }
+    .navbar {
+        justify-content: center; /* Center logo if no hamburger */
+    }
+}
